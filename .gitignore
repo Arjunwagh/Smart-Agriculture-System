@@ -28,3 +28,26 @@ backend/secret.key
 # Private credentials
 .env
 .env.*	
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Private files
+.env
+.env.*
+backend/secret.key
+*.key
+
+# Datasets
+backend/PlantVillage/
+backend/PlantDoc-Dataset-master/
+
+# IDE
+.vscode/
