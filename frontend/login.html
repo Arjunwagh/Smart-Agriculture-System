@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Smart Agriculture AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" style="text-decoration:none;color:inherit;">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 30C16 30 6 24 6 14C6 8 10 3 16 3C22 3 26 8 26 14C26 24 16 30 16 30Z" fill="#223821"/><path d="M16 26C16 26 10 21 10 14.5C10 10.5 12.5 7 16 7C19.5 7 22 10.5 22 14.5C22 21 16 26 16 26Z" fill="#5B7F4B"/><path d="M16 22V10" stroke="#D9A93B" stroke-width="1.6"/></svg>
+    <div class="brand-text">Smart Agriculture AI<small>FARMER DECISION SUPPORT</small></div>
+  </div>
+  </a>
+  <div id="navAuth"><a class="btn btn-outline" href="index.html" style="padding:9px 18px;font-size:13.5px;text-decoration:none;border-color:var(--line);color:var(--canopy);">← Back to home</a></div>
+</div>
+
+<div class="view active" id="view-auth">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-toggle">
+        <button id="tabLogin" class="active" onclick="authTab('login')">Log in</button>
+        <button id="tabRegister" onclick="authTab('register')">Register</button>
+      </div>
+      <div id="authMsg"></div>
+      <form id="loginForm" onsubmit="return doLogin(event)">
+        <label>Email</label>
+        <input type="email" id="loginEmail" name="email" placeholder="farmer@example.com" autocomplete="username" required>
+        <label>Password</label>
+        <input type="password" id="loginPass" name="password" placeholder="••••••••" autocomplete="current-password" required>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px;font-size:13.5px;">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer;"><input type="checkbox" id="loginRemember" checked style="width:auto;margin:0;"> Keep me logged in</label>
+          <a href="#" onclick="togglePass('loginPass', this); return false;" style="color:var(--sky);font-weight:600;">Show password</a>
+        </div>
+        <button class="btn btn-dark" style="width:100%; justify-content:center;" type="submit">Log in</button>
+      </form>
+      <form id="registerForm" class="hidden" onsubmit="return doRegister(event)">
+        <label>Full name</label>
+        <input type="text" id="regName" placeholder="Your name" required>
+        <label>Email</label>
+        <input type="email" id="regEmail" name="email" autocomplete="username" required>
+        <label>Password</label>
+        <input type="password" id="regPass" name="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+        <label>Farm location (village / district)</label>
+        <input type="text" id="regLocation" placeholder="e.g. Nashik, Maharashtra" required>
+        <label style="display:flex;align-items:center;gap:8px;margin:2px 0 14px;font-weight:500;font-size:13.5px;cursor:pointer;"><input type="checkbox" id="regRemember" checked style="width:auto;margin:0;"> Keep me logged in on this device</label>
+        <button class="btn btn-dark" style="width:100%; justify-content:center;" type="submit">Create account</button>
+      </form>
+      <p class="small" style="text-align:center;margin-top:16px;">Sign in or create a farmer account to access the Smart Agriculture AI dashboard.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

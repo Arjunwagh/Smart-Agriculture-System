@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Agriculture AI — Farmer Decision Support System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== TOP NAV ========== -->
+<div class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 30C16 30 6 24 6 14C6 8 10 3 16 3C22 3 26 8 26 14C26 24 16 30 16 30Z" fill="#223821"/><path d="M16 26C16 26 10 21 10 14.5C10 10.5 12.5 7 16 7C19.5 7 22 10.5 22 14.5C22 21 16 26 16 26Z" fill="#5B7F4B"/><path d="M16 22V10" stroke="#D9A93B" stroke-width="1.6"/></svg>
+    <div class="brand-text">Smart Agriculture AI<small>FARMER DECISION SUPPORT</small></div>
+  </div>
+  <nav class="tabs" id="mainNav">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="disease">Disease Scan</button>
+    <button data-view="fertilizer">Fertilizer</button>
+    <button data-view="weather">Weather</button>
+    <button data-view="market">Market</button>
+    <button data-view="schemes">Schemes</button>
+  </nav>
+  <div id="navAuth">
+    <a class="btn btn-dark" href="login.html" style="padding:9px 18px;font-size:13.5px;text-decoration:none;">Log in</a>
+  </div>
+</div>
+
+<!-- ========== HOME ========== -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"></div>
+      <h1>Upload a leaf. Get a diagnosis, a plan, and the money &amp; paperwork to back it up.</h1>
+      <p class="lede">Smart Agriculture AI reads a crop photo, cross-checks it against soil data, live weather, nearby mandi prices and government schemes — then hands the farmer one plain-language plan instead of five different apps.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="setView('disease')">Scan a crop image →</button>
+        <button class="btn btn-outline" onclick="setView('dashboard')">View farmer dashboard</button>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-scan"></div>
+        <div class="pipe-node"><div class="pipe-dot">01</div><div class="pipe-label">Upload</div><div class="pipe-sub">crop image + farm data</div></div>
+        <div class="pipe-node"><div class="pipe-dot">02</div><div class="pipe-label">Analyze</div><div class="pipe-sub">CNN disease model</div></div>
+        <div class="pipe-node"><div class="pipe-dot">03</div><div class="pipe-label">Understand</div><div class="pipe-sub">soil + weather + market</div></div>
+        <div class="pipe-node"><div class="pipe-dot">04</div><div class="pipe-label">Recommend</div><div class="pipe-sub">decision engine output</div></div>
+        <div class="pipe-node"><div class="pipe-dot">05</div><div class="pipe-label">Act</div><div class="pipe-sub">treatment, alerts, schemes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Why it exists</div><h2 style="font-size:26px;margin-top:6px;">One platform for five scattered problems</h2></div>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><svg class="icon" style="color:var(--danger)" viewBox="0 0 24 24"><path d="M12 2C7 6 4 10 4 14a8 8 0 0016 0c0-4-3-8-8-12z"/></svg><h3 style="margin-top:12px;">Disease shows up too late</h3><p class="small">Symptoms are usually spotted only after real yield damage has begun.</p></div>
+      <div class="card"><svg class="icon" style="color:var(--soil)" viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l6-6 6 6v10"/></svg><h3 style="margin-top:12px;">Fertilizer guesswork</h3><p class="small">Dosing decisions are made without soil N-P-K or growth-stage data.</p></div>
+      <div class="card"><svg class="icon" style="color:var(--sky)" viewBox="0 0 24 24"><path d="M4 15a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 0119 15H4z"/></svg><h3 style="margin-top:12px;">Weather checked separately</h3><p class="small">No link between forecast and disease-risk or irrigation timing.</p></div>
+      <div class="card"><svg class="icon" style="color:#8A5A17" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><h3 style="margin-top:12px;">Prices &amp; schemes scattered</h3><p class="small">Mandi rates and eligible government schemes live on different portals entirely.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0;">
+    <div class="card" style="background:var(--canopy); color:#EFEFE4; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <h3 style="color:#fff;">Ready to try it on a real leaf photo?</h3>
+        <p class="small" style="color:#C9D1B8;">Photos are analysed by the Flask server running the trained CNN model.</p>
+      </div>
+      <button class="btn btn-primary" onclick="setView('disease')">Open disease scanner →</button>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div class="foot-links">
+      <span>Smart Agriculture AI</span>
+      <span>·</span><span>Guide: Dr. Sandip Sonawane</span>
+      <span>·</span><span>Stack: React/HTML · FastAPI/Flask · MongoDB/MySQL · TensorFlow/PyTorch</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="view" id="view-dashboard">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Farmer dashboard</div><h2 style="font-size:26px;margin-top:6px;" id="dashGreeting">Welcome back</h2></div>
+      <span class="tag tag-info" id="dashLocation">📍 —</span>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:22px;">
+      <div class="card kpi"><div class="icon-badge badge-disease">🌿</div><div><div class="stat" id="kpiDisease" style="font-size:16px;">No scan yet</div><div class="stat-label">Last diagnosis</div></div></div>
+      <div class="card kpi"><div class="icon-badge badge-weather">🌦</div><div><div class="stat" id="kpiWeather" style="font-size:16px;">—</div><div class="stat-label">Weather status</div></div></div>
+      <div class="card kpi"><div class="icon-badge badge-market">💰</div><div><div class="stat" id="kpiMarket" style="font-size:16px;">—</div><div class="stat-label">Market signal</div></div></div>
+      <div class="card kpi"><div class="icon-badge badge-scheme">🏛</div><div><div class="stat" id="kpiSchemes" style="font-size:16px;">—</div><div class="stat-label">Matched schemes</div></div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Farm profile</h3>
+        <div class="divider" style="margin:14px 0;"></div>
+        <div class="field-row">
+          <div><label>Crop</label><select id="farmCrop"><option>Tomato</option><option>Potato</option><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option><option>Grape</option></select></div>
+          <div><label>Growth stage</label><select id="farmStage"><option>Seedling</option><option>Vegetative</option><option>Flowering</option><option>Fruiting</option><option>Maturity</option></select></div>
+        </div>
+        <div class="field-row">
+          <div><label>Farm size (hectares)</label><input type="number" id="farmSize" value="1.2" min="0" step="0.1"></div>
+          <div><label>Soil type</label><select id="farmSoil"><option>Loamy</option><option>Clay</option><option>Sandy</option><option>Black cotton</option></select></div>
+        </div>
+        <button class="btn btn-dark" onclick="saveFarmProfile()">Save profile</button>
+        <p class="small" id="profileSaved" style="margin-top:8px;"></p>
+      </div>
+
+      <div class="card">
+        <h3>Recommended next action</h3>
+        <div class="divider" style="margin:14px 0;"></div>
+        <div id="decisionEngineOut" class="small">Run a disease scan to generate today's action plan — it will combine diagnosis, fertilizer rules, weather risk and market timing into one recommendation.</div>
+        <button class="btn btn-outline" style="border-color:var(--line); color:var(--canopy); margin-top:14px;" onclick="setView('disease')">Go to disease scan →</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3>Scan history</h3>
+      <div class="divider" style="margin:14px 0;"></div>
+      <div id="historyList" class="small">Log in to save your scans and see your history here. <a href="login.html" style="color:var(--sky);font-weight:600;">Log in →</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== DISEASE SCAN ========== -->
+<div class="view" id="view-disease">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Module 1 · AI Disease Detection</div><h2 style="font-size:26px;margin-top:6px;">Upload a crop / leaf image</h2></div>
+      <span class="tag tag-info" id="modelBadge">MobileNetV2 · PlantVillage</span>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+          <svg class="icon" style="width:34px;height:34px;margin:0 auto 10px;color:var(--moss);" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+          <p style="margin:0;font-weight:600;">Drag a leaf photo here, or click to browse</p>
+          <p class="small">JPG or PNG · sent to your Flask server for analysis</p>
+          <input type="file" id="fileInput" accept="image/*" class="hidden">
+        </div>
+        <div id="previewArea" style="margin-top:16px;"></div>
+        <button class="btn btn-primary hidden" id="analyzeBtn" style="width:100%; justify-content:center; margin-top:12px;" onclick="runDiseaseAnalysis()">Run AI analysis</button>
+      </div>
+
+      <div class="card" id="resultCard">
+        <h3>Result</h3>
+        <div class="divider" style="margin:14px 0;"></div>
+        <div id="resultEmpty" class="small">Results — crop identification, disease class, confidence score and treatment — will appear here after analysis.</div>
+        <div id="resultBody" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="small">CROP</div>
+              <div style="font-weight:600; font-size:17px;" id="resCrop">—</div>
+            </div>
+            <span class="tag" id="resTag">—</span>
+          </div>
+          <div style="margin-top:14px;">
+            <div class="small">DIAGNOSIS</div>
+            <div class="mono" style="font-size:19px; font-weight:600;" id="resDisease">—</div>
+          </div>
+          <div style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;" class="small"><span>Model confidence</span><span class="mono" id="resConfNum">—</span></div>
+            <div class="confidence-bar"><div class="confidence-fill" id="resConfBar" style="width:0%;"></div></div>
+          </div>
+          <div id="modelNotice" class="hidden msg-error" style="margin-top:12px;"></div>
+          <div id="lowConfWarning" class="hidden msg-error" style="margin-top:12px;">Confidence is below the reliability threshold. Treat this as indicative only — consult a local agronomist / KVK before acting.</div>
+          <div id="resTop3" class="small" style="margin-top:12px;"></div>
+          <div class="divider"></div>
+          <div>
+            <div class="small" style="margin-bottom:6px;">RECOMMENDED TREATMENT</div>
+            <p style="margin:0; font-size:14px;" id="resTreatment">—</p>
+          </div>
+          <p class="small" style="margin-top:12px;color:#5B6350;">Model: <span class="mono" id="resModelVersion">—</span></p>
+          <button class="btn btn-dark" style="margin-top:12px;" onclick="setView('fertilizer')">Get fertilizer plan for this diagnosis →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3>How the disease detection works</h3>
+      <p class="small" style="margin-top:8px;">The browser uploads the photo to the Flask endpoint <span class="mono">POST /api/predict</span>. The server resizes it to 224×224, runs a MobileNetV2 transfer-learning CNN trained on the PlantVillage dataset (38 crop/disease classes), and returns the top predictions with confidence scores and a treatment recommendation. The fertilizer engine, dashboard and decision engine then use that diagnosis. If the server is unreachable, the page falls back to a clearly-labelled colour-analysis demo estimate.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FERTILIZER ========== -->
+<div class="view" id="view-fertilizer">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Module 2 · Fertilizer & Crop Management</div><h2 style="font-size:26px;margin-top:6px;">Soil-based recommendation engine</h2></div>
+      <span class="tag tag-warn">Rule-based, decision support only</span>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Inputs</h3>
+        <div class="divider" style="margin:14px 0;"></div>
+        <div class="field-row">
+          <div><label>Crop</label><select id="fertCrop"><option>Tomato</option><option>Potato</option><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option><option>Grape</option></select></div>
+          <div><label>Growth stage</label><select id="fertStage"><option>Seedling</option><option>Vegetative</option><option>Flowering</option><option>Fruiting</option><option>Maturity</option></select></div>
+        </div>
+        <div class="field-row">
+          <div><label>Soil pH</label><input type="number" id="fertPh" value="6.5" step="0.1"></div>
+          <div><label>Known disease (optional)</label><input type="text" id="fertDisease" placeholder="e.g. Early Blight"></div>
+        </div>
+        <div class="field-row" style="grid-template-columns:1fr 1fr 1fr;">
+          <div><label>N (kg/ha)</label><input type="number" id="fertN" ></div>
+          <div><label>P (kg/ha)</label><input type="number" id="fertP" ></div>
+          <div><label>K (kg/ha)</label><input type="number" id="fertK" ></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="runFertilizerEngine()">Generate recommendation</button>
+      </div>
+      <div class="card">
+        <h3>Recommendation</h3>
+        <div class="divider" style="margin:14px 0;"></div>
+        <div id="fertOut" class="small">Fill in soil N-P-K, pH and growth stage, then generate a recommendation — output combines crop needs, disease context and current nutrient levels, matching Slide 14's Crop + Disease + Soil/NPK + Growth-stage → Recommendation flow.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== WEATHER ========== -->
+<div class="view" id="view-weather">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Module 3 · Weather & Alerts</div><h2 style="font-size:26px;margin-top:6px;">Location-based forecast</h2></div>
+      <span class="tag tag-good">Live data · Open-Meteo</span>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="field-row" style="align-items:end;">
+        <div><label>Farm location (city / village)</label><input type="text" id="weatherLoc" placeholder="e.g. Nashik" value="Nashik"></div>
+        <div><button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="fetchWeather()">Get forecast</button></div>
+      </div>
+      <p class="small" id="weatherStatus">Uses the free Open-Meteo API (no key required) — needs an internet connection in your browser.</p>
+    </div>
+    <div id="weatherOut"></div>
+  </section>
+</div>
+
+<!-- ========== MARKET ========== -->
+<div class="view" id="view-market">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Module 4 · Market Price Intelligence</div><h2 style="font-size:26px;margin-top:6px;">Nearby mandi price comparison</h2></div>
+      <span class="market-source">
+  Agmarknet / eNAM Market Data
+</span>
+    </div>
+    <div class="card">
+      <div class="field-row" style="align-items:end;">
+        <div><label>Crop</label><select id="marketCrop" onchange="renderMarket()"><option>Tomato</option><option>Potato</option><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Onion</option></select></div>
+        <div class="small" style="align-self:center;">Prices shown are illustrative demo data with realistic units and timestamps.</div>
+      </div>
+      <div id="marketTableWrap"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== SCHEMES ========== -->
+<div class="view" id="view-schemes">
+  <section class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Module 5 · Government Scheme Matching</div><h2 style="font-size:26px;margin-top:6px;">Schemes relevant to your farm profile</h2></div>
+      <span class="tag tag-good">Official sources linked</span>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="field-row">
+        <div><label>Farm size (hectares)</label><input type="number" id="schemeSize" value="1.2" step="0.1" onchange="renderSchemes()"></div>
+        <div><label>Farmer category</label><select id="schemeCategory" onchange="renderSchemes()"><option>Small / marginal</option><option>Large landholding</option><option>Tenant farmer</option></select></div>
+      </div>
+    </div>
+    <div id="schemesOut" class="grid grid-2"></div>
+    <p class="small" style="margin-top:16px;">Eligibility shown is a first-pass match for guidance only — always confirm current criteria on the official portal linked in each card. Last verified: <span class="mono">Aug 2026</span>.</p>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

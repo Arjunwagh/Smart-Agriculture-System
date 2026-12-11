@@ -1,0 +1,3 @@
+Dataset,Images,Accuracy (%),Macro Precision,Macro Recall,Macro F1-Score,Inference Time (ms/image)
+Validation,8413,48.73,0.4422,0.2122,0.2489,10.85
+PlantDoc_External,77,12.99,0.2101,0.111,0.1357,18.18

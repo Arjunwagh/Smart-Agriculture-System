@@ -1,0 +1,83 @@
+<section class="crop-plan" style="max-width:960px;margin:24px auto;padding:24px;border:1px solid #dbe4dc;border-radius:16px;font-family:system-ui,sans-serif">
+  <h2>🌱 Crop Lifecycle Fertilizer Planner</h2>
+  <p>Plan stage-based crop care from pre-planting to harvest. This starter does not calculate fertilizer quantities.</p>
+  <form id="cropPlanForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+    <label>Crop
+      <select name="crop" required style="display:block;width:100%;padding:10px">
+        <option>Tomato</option><option>Potato</option><option>Rice</option><option>Wheat</option><option>Cotton</option><option>Grapes</option><option>Maize</option>
+      </select>
+    </label>
+    <label>Planting / sowing date (for grapes, use planting or season reference date)
+      <input name="planting_date" type="date" required style="display:block;width:100%;padding:10px">
+    </label>
+    <label>Field area (acres)
+      <input name="area_acres" type="number" min="0.01" step="0.01" value="1" required style="display:block;width:100%;padding:10px">
+    </label>
+    <label>Soil test
+      <select name="soil_test" style="display:block;width:100%;padding:10px">
+        <option value="unknown">Not tested</option><option value="tested">Tested (results available)</option>
+      </select>
+    </label>
+    <label>Current stage
+      <select name="current_stage" style="display:block;width:100%;padding:10px">
+        <option value="before_planting">Before planting</option>
+        <option value="planting">Planting / sowing</option>
+        <option value="establishment">Establishment</option>
+        <option value="vegetative">Vegetative growth</option>
+        <option value="flowering">Flowering</option>
+        <option value="fruit_development">Fruit / boll development</option>
+        <option value="grain_filling">Grain filling</option>
+        <option value="harvest">Harvest period</option>
+      </select>
+    </label>
+    <div style="display:flex;align-items:end"><button type="submit" style="padding:12px 18px;border:0;border-radius:9px;background:#176b43;color:white;font-weight:600;cursor:pointer">Generate schedule</button></div>
+  </form>
+  <p id="cropPlanStatus" role="status" aria-live="polite"></p>
+  <div id="cropPlanWarnings"></div>
+  <div id="cropPlanResults"></div>
+</section>
+<script>
+(() => {
+  const form = document.getElementById("cropPlanForm");
+  if (!form) return;
+  const status = document.getElementById("cropPlanStatus");
+  const results = document.getElementById("cropPlanResults");
+  const warnings = document.getElementById("cropPlanWarnings");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "Building your crop schedule…";
+    results.replaceChildren();
+    warnings.replaceChildren();
+    const values = Object.fromEntries(new FormData(form).entries());
+    values.area_acres = Number(values.area_acres);
+    try {
+      const response = await fetch("/api/crop-plan", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(values)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not create schedule.");
+      status.textContent = `Schedule for ${data.crop} · reference date ${data.planting_date} · ${data.area_acres} acre(s)`;
+      const warningTitle = document.createElement("h3");
+      warningTitle.textContent = "Important notes";
+      warnings.append(warningTitle);
+      const warningList = document.createElement("ul");
+      data.warnings.forEach(w => { const li=document.createElement("li"); li.textContent=w; warningList.append(li); });
+      warnings.append(warningList);
+      const heading = document.createElement("h3");
+      heading.textContent = "Crop lifecycle timeline";
+      results.append(heading);
+      data.schedule.forEach(item => {
+        const card = document.createElement("article");
+        card.style.cssText = "padding:16px;margin:12px 0;border:1px solid #dbe4dc;border-radius:12px";
+        const title = document.createElement("h4"); title.textContent = `${item.due_date} — ${item.stage}`;
+        const subtitle = document.createElement("p"); subtitle.textContent = item.title;
+        const fertilizer = document.createElement("p"); fertilizer.textContent = `Nutrient guidance: ${item.fertilizer}`;
+        const list = document.createElement("ul");
+        item.actions.forEach(action => { const li=document.createElement("li"); li.textContent=action; list.append(li); });
+        card.append(title, subtitle, list, fertilizer); results.append(card);
+      });
+    } catch (error) { status.textContent = error.message || "Something went wrong."; }
+  });
+})();
+</script>
